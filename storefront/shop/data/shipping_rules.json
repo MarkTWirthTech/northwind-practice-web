@@ -1,0 +1,10 @@
+{
+  "standard": 7.95,
+  "freeOver": 75.0,
+  "express": 15.0,
+  "far": 25.0,
+  "farStates": [
+    "Alaska",
+    "Hawaii"
+  ]
+}

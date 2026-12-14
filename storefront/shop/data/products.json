@@ -1,0 +1,58 @@
+[
+  {
+    "sku": "NW-LAMP-AUR",
+    "name": "Aurora Table Lamp",
+    "price": 89.0,
+    "category": "Lighting",
+    "finalSale": false,
+    "blurb": "Solid oak base, natural linen shade, warm-white LED bulb included."
+  },
+  {
+    "sku": "NW-SHT-QN",
+    "name": "Queen Sheet Set",
+    "price": 79.0,
+    "category": "Bedding",
+    "finalSale": false,
+    "blurb": "Cotton percale. Flat, fitted and two pillowcases."
+  },
+  {
+    "sku": "NW-DUV-QN",
+    "name": "Queen Duvet Cover",
+    "price": 109.0,
+    "category": "Bedding",
+    "finalSale": false,
+    "blurb": "Cotton sateen, 90 x 92 in. White, oat or slate."
+  },
+  {
+    "sku": "NW-THR-LIN",
+    "name": "Linen Throw",
+    "price": 59.0,
+    "category": "Bedding",
+    "finalSale": false,
+    "blurb": "Stonewashed linen, 50 x 60 in. Oat or sage."
+  },
+  {
+    "sku": "NW-TWL-BTH",
+    "name": "Bath Towel Set",
+    "price": 48.0,
+    "category": "Bath",
+    "finalSale": false,
+    "blurb": "Two bath and two hand towels in cotton terry."
+  },
+  {
+    "sku": "NW-BSK-STR",
+    "name": "Storage Basket",
+    "price": 34.0,
+    "category": "Storage",
+    "finalSale": false,
+    "blurb": "Seagrass, 15 x 12 x 10 in."
+  },
+  {
+    "sku": "NW-THR-LIN-CLR",
+    "name": "Linen Throw, Sage (Clearance)",
+    "price": 39.0,
+    "category": "Bedding",
+    "finalSale": true,
+    "blurb": "Last season's sage throw. Final sale: no returns or exchanges."
+  }
+]

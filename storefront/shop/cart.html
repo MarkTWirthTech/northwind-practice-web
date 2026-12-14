@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart - Northwind Home Goods</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="practice">Practice store for the Legerity AI Claude in Chrome deep dive. Fictional; nothing is sold, no payment is taken and nothing leaves your browser.</div>
+<header><h1>Northwind Home Goods</h1><nav><a href="index.html">Shop</a><a href="cart.html">Cart (<span id="count">0</span>)</a><a href="checkout.html">Checkout</a><a href="account.html">Account</a></nav></header>
+<main>
+<div class="panel"><h2>Your cart</h2><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead><tbody id="lines"></tbody></table>
+<p>Subtotal: <b id="subtotal">$0.00</b></p><p>Estimated shipping: <b id="ship">...</b></p><p>Estimated total: <b id="total">...</b></p>
+<p><a class="btn" href="checkout.html">Go to checkout</a> <button class="secondary" onclick="emptyCart()">Empty cart</button></p></div>
+</main>
+<footer>Northwind Home Goods is a fictional company made for training. <a href="returns.html">Returns policy</a> &middot; <a href="shipping.html">Shipping</a></footer>
+<script src="app.js"></script>
+<script>initCart();</script>
+</body>
+</html>
