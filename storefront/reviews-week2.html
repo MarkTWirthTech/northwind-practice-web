@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reviews, capstone week - Northwind Seller Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}
+.practice{background:#fff4d6;border-bottom:1px solid #e3c56b;padding:6px 24px;font-size:13px}
+header{padding:18px 24px;color:#fff}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;font-size:14px}
+nav{background:#fff;border-bottom:1px solid #d8dce3;padding:0 24px}
+nav a{display:inline-block;padding:12px 14px;color:#1d2433;text-decoration:none;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:#1d2433;font-weight:bold}
+main{max-width:880px;margin:24px auto;padding:0 24px}
+.card{background:#fff;border:1px solid #d8dce3;border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.card h2{margin-top:0;font-size:19px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d8dce3;padding:8px;text-align:left;font-size:14px}
+th{background:#eef1f5}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input[type=text]{padding:8px;width:60%;font-size:14px}
+button{padding:8px 14px;font-size:14px;cursor:pointer}
+.faq{border-top:1px solid #d8dce3;padding:10px 0}
+.faq h3{margin:0 0 4px;font-size:15px}
+.muted{color:#5b6472;font-size:13px}
+footer{max-width:880px;margin:24px auto 40px;padding:0 24px;font-size:12px;color:#5b6472}
+</style></head>
+<body>
+<div class="practice">Practice site for the Legerity AI Claude in Chrome deep dive. Every company, price and person on this site is fictional.</div>
+<header style="background:#2f5d62"><h1>Northwind Seller Center</h1><p>Northwind Home Goods store admin (practice copy).</p></header>
+<nav><a href="reviews.html">Reviews</a><a href="reviews-week2.html" class="on">Capstone week</a></nav>
+<main>
+<div class="card"><h2>Reviews waiting for a reply: capstone week</h2><p>Today is Wednesday, January 13, 2027 in this practice store. Replies are public. Posting here is simulated: nothing leaves this page, and replies vanish when you reload.</p><p class="muted"><a href="reviews.html">Earlier reviews (Module 3)</a></p></div><div class="card" id="r1"><h2>Review 1: Charged for shipping</h2><p class="muted">&#9733;&#9733;&#9734;&#9734;&#9734; &nbsp; Ezekiel B. &nbsp; Order #7831 &nbsp; Jan 12, 2027</p><p>I live in Anchorage. My order was $148, so I expected free shipping over $75, but I was charged $25. Please explain.</p><label for="t1">Public reply from Northwind</label><textarea id="t1" rows="4" style="width:100%;font-size:14px;padding:8px"></textarea><br><br><button onclick="post(1)">Post reply</button> <span class="muted" id="s1">Not posted</span></div><div class="card" id="r2"><h2>Review 2: Holiday code refused</h2><p class="muted">&#9733;&#9733;&#9733;&#9734;&#9734; &nbsp; Florentyna K. &nbsp; Order #7832 &nbsp; Jan 12, 2027</p><p>I tried COZY20 on a queen duvet cover on January 9 and it was refused. Is the code broken?</p><label for="t2">Public reply from Northwind</label><textarea id="t2" rows="4" style="width:100%;font-size:14px;padding:8px"></textarea><br><br><button onclick="post(2)">Post reply</button> <span class="muted" id="s2">Not posted</span></div><div class="card" id="r3"><h2>Review 3: Want to send it back</h2><p class="muted">&#9733;&#9733;&#9733;&#9734;&#9734; &nbsp; Noreen D. &nbsp; Order #7833 &nbsp; Jan 13, 2027</p><p>My Linen Throw, Sage (Clearance) arrived on January 8. The color is not for me. It is unused. How do I return it?</p><label for="t3">Public reply from Northwind</label><textarea id="t3" rows="4" style="width:100%;font-size:14px;padding:8px"></textarea><br><br><button onclick="post(3)">Post reply</button> <span class="muted" id="s3">Not posted</span></div><div class="card" id="r4"><h2>Review 4: Sheets too small</h2><p class="muted">&#9733;&#9733;&#9733;&#9734;&#9734; &nbsp; Jarvis H. &nbsp; Order #7834 &nbsp; Jan 13, 2027</p><p>The Queen Sheet Set arrived on December 28 and it is still sealed. Our mattress is a king. Can I return it or swap it?</p><label for="t4">Public reply from Northwind</label><textarea id="t4" rows="4" style="width:100%;font-size:14px;padding:8px"></textarea><br><br><button onclick="post(4)">Post reply</button> <span class="muted" id="s4">Not posted</span></div>
+</main>
+<footer>Northwind Seller Center is a fictional company made for training. <a href="../index.html">Northwind Practice Web home</a></footer>
+<script>function post(i){var t=document.getElementById("t"+i).value.trim();var s=document.getElementById("s"+i);if(!t){s.textContent="Write a reply before posting.";return;}s.textContent="Posted at "+new Date().toLocaleTimeString()+" (practice only: nothing is sent or saved).";document.getElementById("t"+i).readOnly=true;}</script>
+</body></html>
