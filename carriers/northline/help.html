@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Help - Northline Express</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}
+.practice{background:#fff4d6;border-bottom:1px solid #e3c56b;padding:6px 24px;font-size:13px}
+header{padding:18px 24px;color:#fff}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;font-size:14px}
+nav{background:#fff;border-bottom:1px solid #d8dce3;padding:0 24px}
+nav a{display:inline-block;padding:12px 14px;color:#1d2433;text-decoration:none;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:#1d2433;font-weight:bold}
+main{max-width:880px;margin:24px auto;padding:0 24px}
+.card{background:#fff;border:1px solid #d8dce3;border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.card h2{margin-top:0;font-size:19px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d8dce3;padding:8px;text-align:left;font-size:14px}
+th{background:#eef1f5}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input[type=text]{padding:8px;width:60%;font-size:14px}
+button{padding:8px 14px;font-size:14px;cursor:pointer}
+.faq{border-top:1px solid #d8dce3;padding:10px 0}
+.faq h3{margin:0 0 4px;font-size:15px}
+.muted{color:#5b6472;font-size:13px}
+footer{max-width:880px;margin:24px auto 40px;padding:0 24px;font-size:12px;color:#5b6472}
+</style></head>
+<body>
+<div class="practice">Practice site for the Legerity AI Claude in Chrome deep dive. Every company, price and person on this site is fictional.</div>
+<header style="background:#1f4e8c"><h1>Northline Express</h1><p>Parcels across the lower 48, every business day.</p></header>
+<nav><a href="index.html">Business rates</a><a href="pickup.html">Pickup</a><a href="help.html" class="on">Help</a></nav>
+<main>
+<div class="card"><h2>Help center</h2><form id="s" onsubmit="return go()"><label for="q">Search help articles</label><input type="text" id="q" name="q" placeholder="For example: trace"> <button type="submit">Search</button></form><p class="muted" id="n">Type a word and select Search to see matching articles.</p><div class="faq" data-text="how long do i have to file a damage claim? file a damage claim within 60 days of the delivery date. include photos of the parcel and the item." hidden><h3>How long do I have to file a damage claim?</h3><p>File a damage claim within 60 days of the delivery date. Include photos of the parcel and the item.</p></div><div class="faq" data-text="how do i open a trace on a late parcel? open a trace from your account page with the tracking number. traces are answered within two business days." hidden><h3>How do I open a trace on a late parcel?</h3><p>Open a trace from your account page with the tracking number. Traces are answered within two business days.</p></div><div class="faq" data-text="do you deliver to alaska and hawaii? yes, by quote. contact sales for current alaska and hawaii rates." hidden><h3>Do you deliver to Alaska and Hawaii?</h3><p>Yes, by quote. Contact sales for current Alaska and Hawaii rates.</p></div><div class="faq" data-text="what is the heaviest parcel you take? parcels up to 70 lb." hidden><h3>What is the heaviest parcel you take?</h3><p>Parcels up to 70 lb.</p></div><div class="faq" data-text="can i change a delivery address after pickup? yes, once per parcel, for a fee shown when you make the change." hidden><h3>Can I change a delivery address after pickup?</h3><p>Yes, once per parcel, for a fee shown when you make the change.</p></div></div>
+</main>
+<footer>Northline Express is a fictional company made for training. <a href="../../index.html">Northwind Practice Web home</a></footer>
+<script>function go(){var q=document.getElementById("q").value.trim().toLowerCase();var n=0;document.querySelectorAll(".faq").forEach(function(d){var m=q&&d.dataset.text.indexOf(q)>=0;d.hidden=!m;if(m)n++;});document.getElementById("n").textContent=n+" article"+(n==1?"":"s")+" found.";return false;}</script>
+</body></html>
