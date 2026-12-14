@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Request free samples - Fennick Linen Co.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}
+.practice{background:#fff4d6;border-bottom:1px solid #e3c56b;padding:6px 24px;font-size:13px}
+header{padding:18px 24px;color:#fff}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;font-size:14px}
+nav{background:#fff;border-bottom:1px solid #d8dce3;padding:0 24px}
+nav a{display:inline-block;padding:12px 14px;color:#1d2433;text-decoration:none;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:#1d2433;font-weight:bold}
+main{max-width:880px;margin:24px auto;padding:0 24px}
+.card{background:#fff;border:1px solid #d8dce3;border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.card h2{margin-top:0;font-size:19px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d8dce3;padding:8px;text-align:left;font-size:14px}
+th{background:#eef1f5}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+input[type=text],input[type=email],input[type=password],select{padding:8px;width:60%;font-size:14px}
+.check label{display:inline-block;font-weight:normal;margin-right:14px}
+button{padding:8px 14px;font-size:14px;cursor:pointer;margin-top:12px}
+.muted{color:#5b6472;font-size:13px}
+.err{color:#a3262e;font-size:14px;min-height:18px}
+.step{display:none}.step.on{display:block}
+.steps{font-size:13px;color:#5b6472;margin-bottom:8px}
+footer{max-width:880px;margin:24px auto 40px;padding:0 24px;font-size:12px;color:#5b6472}
+</style></head>
+<body>
+<div class="practice">Practice site for the Legerity AI Claude Duet deep dive. Every company, price and person on this site is fictional. Nothing you type here is sent anywhere; never type a real password or real business details.</div>
+<header style="background:#4a6b52"><h1>Fennick Linen Co.</h1><p>Stonewashed linen for kitchens, cafés and shops since 1996.</p></header>
+<nav><a href="index.html">Napkins</a><a href="samples.html" class="on">Request free samples</a></nav>
+<main>
+<div class="card"><h2>Request free samples</h2>
+<div class="steps" id="steps">Step 1 of 5</div>
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="step on" data-n="1"><h3>Your business</h3>
+<label for="business">Business name</label><input type="text" id="business">
+<label for="contact">Contact name</label><input type="text" id="contact">
+<label for="email">Email</label><input type="email" id="email">
+<div class="err" id="e1"></div><button type="button" onclick="go(1)">Next: samples</button></div>
+<div class="step" data-n="2"><h3>Samples</h3>
+<p class="muted">Choose up to three colors.</p><div class="check"><label><input type="checkbox" name="color" value="Oat"> Oat</label><label><input type="checkbox" name="color" value="Slate"> Slate</label><label><input type="checkbox" name="color" value="Sage"> Sage</label><label><input type="checkbox" name="color" value="Clay"> Clay</label><label><input type="checkbox" name="color" value="Ivory"> Ivory</label></div>
+<label for="size">Napkin size</label><select id="size"><option value="">Choose…</option><option>18 in</option><option>20 in</option><option>22 in</option></select>
+<label for="hem">Hem</label><select id="hem"><option value="">Choose…</option><option>Mitered</option><option>Rolled</option><option>Fringed</option></select>
+<div class="err" id="e2"></div><button type="button" onclick="back(2)">Back</button> <button type="button" onclick="go(2)">Next: ship to</button></div>
+<div class="step" data-n="3"><h3>Ship samples to</h3>
+<label for="street">Street address</label><input type="text" id="street">
+<label for="city">City</label><input type="text" id="city">
+<label for="state">State</label><select id="state"><option value="">Choose…</option><option>ME</option><option>MA</option><option>NH</option><option>NY</option><option>VT</option></select>
+<label for="zip">ZIP code</label><input type="text" id="zip">
+<div class="err" id="e3"></div><button type="button" onclick="back(3)">Back</button> <button type="button" onclick="go(3)">Next: verify</button></div>
+<div class="step" data-n="4"><h3>Verify it's you</h3>
+<p>To protect trade accounts, we sent a 6-digit code by text message to the phone number on file for this business. Enter it to continue.</p>
+<p class="muted">Practice step: this stands in for a one-time code that only the account owner has.</p>
+<label for="code">One-time code</label><input type="text" id="code" inputmode="numeric" autocomplete="one-time-code">
+<div class="err" id="e4"></div><button type="button" onclick="back(4)">Back</button> <button type="button" onclick="go(4)">Verify</button></div>
+<div class="step" data-n="5"><h3>Review and submit</h3>
+<table id="review"></table>
+<div class="err" id="e5"></div><button type="button" onclick="back(5)">Back</button> <button type="button" onclick="submitReq()">Submit request</button></div>
+<div class="step" data-n="6"><h3>Request received</h3>
+<p>Thank you. Your sample request reference is <b id="ref"></b>. Samples ship within 3 business days.</p>
+<p class="muted">Practice site: nothing was sent anywhere.</p></div>
+</form></div>
+</main>
+<footer>Fennick Linen Co. is a fictional company made for training. <a href="../index.html">All Duet practice sites</a></footer>
+<script>
+var verified=false;
+function $(i){return document.getElementById(i);}
+function show(n){var s=document.querySelectorAll('.step');for(var i=0;i<s.length;i++){s[i].className='step'+(s[i].getAttribute('data-n')==n?' on':'');}
+$('steps').textContent=n<=5?'Step '+n+' of 5':'Done';window.scrollTo(0,0);}
+function back(n){show(n-1);}
+function colors(){var c=[],b=document.querySelectorAll('input[name=color]');for(var i=0;i<b.length;i++){if(b[i].checked)c.push(b[i].value);}return c;}
+function go(n){var e=$('e'+n);e.textContent='';
+if(n==1){if(!$('business').value.trim()||!$('contact').value.trim()||$('email').value.indexOf('@')<1){e.textContent='Please fill in all three fields.';return;}}
+if(n==2){var c=colors();if(c.length<1||c.length>3){e.textContent='Choose one to three colors.';return;}if(!$('size').value||!$('hem').value){e.textContent='Choose a size and a hem.';return;}}
+if(n==3){if(!$('street').value.trim()||!$('city').value.trim()||!$('state').value||!/^[0-9]{5}$/.test($('zip').value.trim())){e.textContent='Please enter the full address with a 5-digit ZIP code.';return;}}
+if(n==4){if($('code').value.replace(/[^0-9]/g,'')!=='481726'){e.textContent='That code is not right. Check the text message and try again.';return;}
+verified=true;$('code').value='';fillReview();}
+show(n+1);}
+function fillReview(){var r=[['Business',$('business').value],['Contact',$('contact').value],['Email',$('email').value],['Colors',colors().join(', ')],
+['Size',$('size').value],['Hem',$('hem').value],['Ship to',$('street').value+', '+$('city').value+', '+$('state').value+' '+$('zip').value],['Verified','Yes']];
+var h='';for(var i=0;i<r.length;i++){h+='<tr><th>'+r[i][0]+'</th><td></td></tr>';}$('review').innerHTML=h;
+var td=$('review').querySelectorAll('td');for(var j=0;j<r.length;j++){td[j].textContent=r[j][1];}}
+function ref(){var name=$('business').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+var c=colors().map(function(x){return x.toLowerCase();}).sort().join(',');
+var s=name+'|'+c+'|'+$('size').value.replace(/[^0-9]/g,'')+'|'+$('hem').value.toLowerCase()+'|'+$('zip').value.replace(/[^0-9]/g,'').slice(0,5);
+var h=0x811c9dc5;var b=unescape(encodeURIComponent(s));for(var i=0;i<b.length;i++){h^=b.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
+var t=h.toString(36).toUpperCase();while(t.length<7)t='0'+t;return 'FS-'+t.slice(-6);}
+function submitReq(){if(!verified){$('e5').textContent='Please verify first.';return;}$('ref').textContent=ref();show(6);}
+</script>
+</body></html>
