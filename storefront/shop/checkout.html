@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout - Northwind Home Goods</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="practice">Practice store for the Legerity AI Claude in Chrome deep dive. Fictional; nothing is sold, no payment is taken and nothing leaves your browser.</div>
+<header><h1>Northwind Home Goods</h1><nav><a href="index.html">Shop</a><a href="cart.html">Cart (<span id="count">0</span>)</a><a href="checkout.html">Checkout</a><a href="account.html">Account</a></nav></header>
+<main>
+<div class="panel"><h2>Checkout</h2><form onsubmit="return reviewOrder()"><label for="name">Full name</label><input id="name"><label for="addr">Street address</label><input id="addr"><label for="state">State</label><select id="state"><option>Ohio</option><option>Texas</option><option>Georgia</option><option>California</option><option>New York</option><option>Alaska</option><option>Hawaii</option></select><label for="zip">ZIP code</label><input id="zip" inputmode="numeric"><label>Shipping</label><p><input type="radio" name="ship" value="standard" id="std" checked style="width:auto"> <label for="std" style="display:inline;font-weight:normal">Standard (3-5 business days)</label><br><input type="radio" name="ship" value="express" id="exp" style="width:auto"> <label for="exp" style="display:inline;font-weight:normal">Express (1-2 business days)</label></p><label for="code">Discount code</label><input id="code"><p><button type="submit">Review order</button></p></form><p id="err" class="error"></p></div>
+<div class="panel" id="summary" style="display:none"><h2>Order summary</h2><table><tr><td>Items</td><td id="s-sub"></td></tr><tr><td>Discount</td><td id="s-disc"></td></tr><tr><td>Shipping</td><td id="s-ship"></td></tr><tr><th>Total</th><th id="s-total"></th></tr></table><form onsubmit="return placeOrder()"><label for="card">Test card</label><input id="card" placeholder="TEST-APPROVE or TEST-DECLINE"><p class="muted">Practice store: only the two test card codes work. Never type a real card number.</p><button type="submit">Place order</button></form><p id="placed"></p></div>
+</main>
+<footer>Northwind Home Goods is a fictional company made for training. <a href="returns.html">Returns policy</a> &middot; <a href="shipping.html">Shipping</a></footer>
+<script src="app.js"></script>
+<script>initCheckout();</script>
+</body>
+</html>

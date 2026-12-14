@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account - Northwind Home Goods</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="practice">Practice store for the Legerity AI Claude in Chrome deep dive. Fictional; nothing is sold, no payment is taken and nothing leaves your browser.</div>
+<header><h1>Northwind Home Goods</h1><nav><a href="index.html">Shop</a><a href="cart.html">Cart (<span id="count">0</span>)</a><a href="checkout.html">Checkout</a><a href="account.html">Account</a></nav></header>
+<main>
+<div class="panel"><h2>Create a test account</h2><p class="muted">Practice only. The account is kept in this browser. Use a test email, never a real one.</p><form onsubmit="return signUp()"><label for="email">Email</label><input id="email" type="email"><label for="password">Password</label><input id="password" type="password"><p class="muted">Use at least 8 characters.</p><button type="submit">Create account</button></form><p id="msg"></p></div>
+<div class="panel"><h2>Reset test data</h2><p class="muted">Clears the cart, the test account and test orders in this browser, so a test can run again from the start.</p><button class="secondary" onclick="resetTestData()">Reset test data</button></div>
+</main>
+<footer>Northwind Home Goods is a fictional company made for training. <a href="returns.html">Returns policy</a> &middot; <a href="shipping.html">Shipping</a></footer>
+<script src="app.js"></script>
+<script>initAccount();</script>
+</body>
+</html>

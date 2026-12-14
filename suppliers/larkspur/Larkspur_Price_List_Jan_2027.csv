@@ -1,0 +1,25 @@
+SKU,Item,Units per case,Price,Basis,Was,Minimum cases,Lead time days
+LW-1101,"Seagrass storage basket, large",6,74.40,case,,2,10
+LW-1102,"Seagrass storage basket, small",8,63.20,case,,2,10
+LW-1140,"Cotton rope basket",6,57.00,case,66.00,2,7
+LW-1205,"Waffle bath towel, white",12,118.80,case,,1,14
+LW-1206,"Waffle hand towel, white",12,58.80,case,,1,14
+LW-1210,"Turkish bath sheet, sand",6,101.70,case,,1,21
+LW-1302,"Stoneware vase, tall",4,46.00,case,,3,12
+LW-1303,"Stoneware vase, short",4,38.00,case,,3,12
+LW-1320,"Beeswax pillar candle",12,6.25,unit,,2,7
+LW-1321,"Soy jar candle, cedar",12,69.00,case,,2,7
+LW-1404,"Linen napkins, set of 4",6,81.00,case,90.00,1,14
+LW-1410,"Cotton table runner",6,54.60,case,,1,14
+LW-1502,"Oak picture frame, 5 x 7 in",10,72.50,case,,1,10
+LW-1503,"Oak picture frame, 8 x 10 in",10,96.00,case,,1,10
+LW-1520,"Oak wall hook rail",4,62.00,case,,1,18
+LW-1601,"Wool throw, oat",4,118.00,case,,1,21
+LW-1602,"Wool throw, sage",4,118.00,case,,1,21
+LW-1615,"Knit pouf, gray",2,79.00,case,,1,28
+LW-1701,"Ceramic lamp base",2,38.50,unit,,2,28
+LW-1720,"Linen lampshade, 12 in",6,87.00,case,96.00,1,21
+LW-1801,"Bamboo bath mat",8,92.00,case,,1,14
+LW-1802,"Cotton bath rug",8,104.00,case,,1,14
+LW-1910,"Glass storage jar set",6,66.00,case,,2,10
+LW-1911,"Oak serving board",6,75.00,case,,1,12
