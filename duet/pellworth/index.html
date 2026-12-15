@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Packaging supplies - Pellworth Packaging Supply</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}
+.practice{background:#fff4d6;border-bottom:1px solid #e3c56b;padding:6px 24px;font-size:13px}
+header{padding:18px 24px;color:#fff}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;font-size:14px}
+nav{background:#fff;border-bottom:1px solid #d8dce3;padding:0 24px}
+nav a{display:inline-block;padding:12px 14px;color:#1d2433;text-decoration:none;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:#1d2433;font-weight:bold}
+main{max-width:880px;margin:24px auto;padding:0 24px}
+.card{background:#fff;border:1px solid #d8dce3;border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.card h2{margin-top:0;font-size:19px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d8dce3;padding:8px;text-align:left;font-size:14px}
+th{background:#eef1f5}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+input[type=text],input[type=email],input[type=password],select{padding:8px;width:60%;font-size:14px}
+.check label{display:inline-block;font-weight:normal;margin-right:14px}
+button{padding:8px 14px;font-size:14px;cursor:pointer;margin-top:12px}
+.muted{color:#5b6472;font-size:13px}
+.err{color:#a3262e;font-size:14px;min-height:18px}
+.step{display:none}.step.on{display:block}
+.steps{font-size:13px;color:#5b6472;margin-bottom:8px}
+footer{max-width:880px;margin:24px auto 40px;padding:0 24px;font-size:12px;color:#5b6472}
+.qty{width:60px;padding:6px}.right{text-align:right}.total td{font-weight:bold}
+.pay label{display:block;font-weight:normal;margin:6px 0}.ok{color:#1f6f3d;font-size:15px}
+.disabled{color:#8a919c}
+</style></head>
+<body>
+<div class="practice">Practice site for the Legerity AI Claude Duet deep dive. Every company, price and person on this site is fictional. Nothing you type here is sent anywhere; never type a real password or real business details.</div>
+<header style="background:#2f5d50"><h1>Pellworth Packaging Supply</h1><p>Packaging for small online shops. Practice store: no payments.</p></header>
+<nav><a href="index.html" class="on">Shop</a><a href="orders.html">Order history</a><a href="help.html">Help and returns</a></nav>
+<main>
+<div class="card"><h2>Packaging supplies</h2>
+<p>Prices are per unit shown, in US dollars. Shipping is <b>free on orders of $150.00 or more</b> (goods total); otherwise a flat <b>$12.00</b> per order. No sales tax on orders shipped to New Hampshire.</p>
+<table><tr><th>SKU</th><th>Product</th><th>Unit</th><th>Price</th><th>Quantity</th></tr><tr><td>P-101</td><td>Clear packing tape, 2 in x 110 yd</td><td>case of 36 rolls</td><td class="right">$64.80</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-101" aria-label="Quantity of Clear packing tape, 2 in x 110 yd"></td></tr><tr><td>P-210</td><td>Kraft mailer box, 12 x 9 x 4 in</td><td>bundle of 50</td><td class="right">$38.50</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-210" aria-label="Quantity of Kraft mailer box, 12 x 9 x 4 in"></td></tr><tr><td>P-215</td><td>Kraft mailer box, 14 x 10 x 5 in</td><td>bundle of 50</td><td class="right">$46.00</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-215" aria-label="Quantity of Kraft mailer box, 14 x 10 x 5 in"></td></tr><tr><td>P-320</td><td>Tissue paper, ivory, 20 x 30 in</td><td>ream of 480 sheets</td><td class="right">$29.90</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-320" aria-label="Quantity of Tissue paper, ivory, 20 x 30 in"></td></tr><tr><td>P-325</td><td>Tissue paper, white, 20 x 30 in</td><td>ream of 480 sheets</td><td class="right">$27.50</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-325" aria-label="Quantity of Tissue paper, white, 20 x 30 in"></td></tr><tr><td>P-330</td><td>Thermal shipping labels, 4 x 6 in</td><td>pack of 4 rolls (1,000 labels)</td><td class="right">$42.00</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-330" aria-label="Quantity of Thermal shipping labels, 4 x 6 in"></td></tr><tr><td>P-410</td><td>Kraft paper void fill, 30 in x 1,000 ft</td><td>roll</td><td class="right">$57.25</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-410" aria-label="Quantity of Kraft paper void fill, 30 in x 1,000 ft"></td></tr><tr><td>P-610</td><td>Bubble wrap, 12 in x 175 ft</td><td>roll</td><td class="right">$31.40</td><td><input class="qty" type="number" min="0" max="99" value="0" id="q-P-610" aria-label="Quantity of Bubble wrap, 12 in x 175 ft"></td></tr></table>
+<button type="button" onclick="addAll()">Update cart</button> <span class="muted" id="added"></span></div>
+<div class="card" id="cartcard"><h2>Cart</h2><div id="cart"><p class="muted">Your cart is empty.</p></div>
+<button type="button" onclick="clearCart()">Empty cart</button> <button type="button" id="tocheck" onclick="showCheckout()">Go to checkout</button></div>
+<div class="card" id="checkout" style="display:none"><h2>Checkout</h2>
+<form id="f" autocomplete="off" onsubmit="return false">
+<label for="buyer">Buyer name</label><input type="text" id="buyer">
+<label for="company">Company</label><input type="text" id="company">
+<label for="street">Ship to: street</label><input type="text" id="street">
+<label for="city">City</label><input type="text" id="city">
+<label for="state">State</label><select id="state"><option value="">Choose…</option><option>ME</option><option>MA</option><option>NH</option><option>NY</option><option>VT</option></select>
+<label for="zip">ZIP code</label><input type="text" id="zip">
+<div class="pay"><b>Payment</b>
+<label><input type="radio" name="pay" value="po" checked> Pay on account with a purchase order (PO) number</label>
+<label class="disabled"><input type="radio" name="pay" value="card" disabled> Card, Link or Shop Pay: switched off on this practice store</label></div>
+<label for="po">Purchase order number (format NW-PO-0000)</label><input type="text" id="po">
+<div class="err" id="err"></div>
+<button type="button" onclick="review()">Review order</button></form>
+<div id="rev" style="display:none"><h3>Review your order</h3><div id="revbody"></div>
+<button type="button" onclick="placeOrder()">Place order</button> <button type="button" onclick="back()">Change something</button></div>
+</div>
+<div class="card" id="done" style="display:none"><h2>Order placed</h2><p class="ok" id="donemsg"></p>
+<p class="muted">Practice store: nothing was charged and nothing was sent. The order is kept only in this browser.</p></div>
+</main>
+<footer>Pellworth Packaging Supply is a fictional company made for training. <a href="../index.html">All Duet practice sites</a></footer>
+<script>
+var PRICE={"P-101":64.8,"P-210":38.5,"P-215":46.0,"P-320":29.9,"P-325":27.5,"P-330":42.0,"P-410":57.25,"P-610":31.4};var NAME={"P-101":"Clear packing tape, 2 in x 110 yd","P-210":"Kraft mailer box, 12 x 9 x 4 in","P-215":"Kraft mailer box, 14 x 10 x 5 in","P-320":"Tissue paper, ivory, 20 x 30 in","P-325":"Tissue paper, white, 20 x 30 in","P-330":"Thermal shipping labels, 4 x 6 in","P-410":"Kraft paper void fill, 30 in x 1,000 ft","P-610":"Bubble wrap, 12 in x 175 ft"};
+function money(x){return '$'+x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function cart(){try{return JSON.parse(localStorage.getItem('pw-cart')||'{}');}catch(e){return {};}}
+function save(c){localStorage.setItem('pw-cart',JSON.stringify(c));}
+function totals(c){var g=0;for(var s in c){g+=PRICE[s]*c[s];}g=Math.round(g*100)/100;var sh=(g>=150||g==0)?0:12;return [g,sh,Math.round((g+sh)*100)/100];}
+function addAll(){var c={};for(var s in PRICE){var v=parseInt(document.getElementById('q-'+s).value||'0',10);if(v>0)c[s]=v;}save(c);draw();document.getElementById('added').textContent='Cart updated.';}
+function clearCart(){save({});for(var s in PRICE){document.getElementById('q-'+s).value=0;}draw();}
+function table(c){var t=totals(c);var h='<table><tr><th>SKU</th><th>Product</th><th>Qty</th><th>Line total</th></tr>';
+for(var s in c){h+='<tr><td>'+s+'</td><td>'+NAME[s]+'</td><td>'+c[s]+'</td><td class="right">'+money(PRICE[s]*c[s])+'</td></tr>';}
+h+='<tr><td colspan="3">Goods</td><td class="right">'+money(t[0])+'</td></tr><tr><td colspan="3">Shipping</td><td class="right">'+money(t[1])+'</td></tr>';
+h+='<tr class="total"><td colspan="3">Order total</td><td class="right">'+money(t[2])+'</td></tr></table>';return h;}
+function draw(){var c=cart();for(var s in PRICE){document.getElementById('q-'+s).value=c[s]||0;}
+document.getElementById('cart').innerHTML=Object.keys(c).length?table(c):'<p class="muted">Your cart is empty.</p>';}
+function showCheckout(){if(!Object.keys(cart()).length){document.getElementById('added').textContent='Add something to the cart first.';return;}
+document.getElementById('checkout').style.display='block';document.getElementById('done').style.display='none';document.getElementById('buyer').focus();}
+function val(id){return document.getElementById(id).value.trim();}
+function review(){var e=document.getElementById('err');e.textContent='';
+var need=[['buyer','buyer name'],['company','company'],['street','street'],['city','city'],['state','state'],['zip','ZIP code'],['po','PO number']];
+for(var i=0;i<need.length;i++){if(!val(need[i][0])){e.textContent='Please enter the '+need[i][1]+'.';return;}}
+if(!/^\d{5}$/.test(val('zip'))){e.textContent='ZIP code must be 5 digits.';return;}
+if(!/^NW-PO-\d{4}$/i.test(val('po'))){e.textContent='PO number must look like NW-PO-0000.';return;}
+document.getElementById('revbody').innerHTML='<p>Ship to: '+val('buyer')+', '+val('company')+', '+val('street')+', '+val('city')+', '+val('state')+' '+val('zip')+'<br>Payment: on account, PO '+val('po').toUpperCase()+'</p>'+table(cart());
+document.getElementById('f').style.display='none';document.getElementById('rev').style.display='block';}
+function back(){document.getElementById('f').style.display='block';document.getElementById('rev').style.display='none';}
+function fnv(s){var h=0x811c9dc5;var b=unescape(encodeURIComponent(s));for(var i=0;i<b.length;i++){h^=b.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function code(c,po,zip){var ks=Object.keys(c).sort();var it=[];for(var i=0;i<ks.length;i++){if(c[ks[i]]>0)it.push(ks[i].toLowerCase()+':'+c[ks[i]]);}
+var s=it.join(',')+'|'+po.replace(/\D/g,'')+'|'+zip.replace(/\D/g,'').slice(0,5);var r=fnv(s).toString(36).toUpperCase();
+while(r.length<7)r='0'+r;return 'PW-'+r.slice(-6);}
+function placeOrder(){var c=cart();var t=totals(c);var cd=code(c,val('po'),val('zip'));
+var o=JSON.parse(localStorage.getItem('pw-orders')||'[]');o.push({code:cd,total:t[2],po:val('po').toUpperCase(),when:new Date().toISOString(),cart:c});
+localStorage.setItem('pw-orders',JSON.stringify(o));save({});
+document.getElementById('checkout').style.display='none';document.getElementById('rev').style.display='none';document.getElementById('f').style.display='block';
+document.getElementById('done').style.display='block';document.getElementById('donemsg').textContent='Thank you. Order '+cd+', total '+money(t[2])+', on account (PO '+val('po').toUpperCase()+').';draw();}
+draw();
+</script>
+</body></html>
